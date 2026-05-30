@@ -1,0 +1,61 @@
+/* Contenedor principal */
+.register-container,
+.login-container {
+  width: 400px;
+  margin: 30px auto;
+  padding: 25px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background-color: white;
+  box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Títulos del formulario */
+.register-container h2,
+.login-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Separación entre campos */
+.register-container .form-group,
+.login-container .form-group {
+  margin-bottom: 15px;
+}
+
+/* Labels SOLO del formulario */
+.register-container label,
+.login-container label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+/* Inputs SOLO del formulario */
+.register-container input,
+.login-container input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+/* Botones SOLO del formulario */
+.register-container button,
+.login-container button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 5px;
+  background-color: black;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Hover botón */
+.register-container button:hover,
+.login-container button:hover {
+  background-color: #333;
+}

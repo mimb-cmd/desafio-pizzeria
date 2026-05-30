@@ -1,0 +1,21 @@
+/* Hace que toda la aplicación ocupe el alto completo de la pantalla */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+/* Organización general de la aplicación */
+#root {
+  display: flex;
+  flex-direction: column;
+}
+
+/* El contenido principal ocupa el espacio disponible */
+main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}

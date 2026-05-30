@@ -1,16 +1,23 @@
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.jpg'
+import "./App.css";
 import Navbar from './components/Navbar'
 import Home from './components/Home'
 import Footer from './components/Footer'
+import Register from "./components/Register";
+import Login from "./components/Login";
 
 function App() {
 
   return (
     <>
       <Navbar />
-      <Home />
+
+      {/* Descomentar el componente que se desea probar */}
+      <main>
+        {/*<Home />*/} 
+        {/*<Register />*/} 
+        <Login />
+      </main>
+
       <Footer />
     </>
   )
