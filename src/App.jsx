@@ -1,9 +1,10 @@
 import "./App.css";
 import Navbar from './components/Navbar'
-import Home from './components/Home'
+//import Home from './components/Home'
 import Footer from './components/Footer'
-import Register from "./components/Register";
-import Login from "./components/Login";
+//import Register from "./components/Register";
+//import Login from "./components/Login";
+import Cart from "./components/Cart";
 
 function App() {
 
@@ -15,7 +16,8 @@ function App() {
       <main>
         {/*<Home />*/} 
         {/*<Register />*/} 
-        <Login />
+        {/*<Login />*/}
+        <Cart />
       </main>
 
       <Footer />
