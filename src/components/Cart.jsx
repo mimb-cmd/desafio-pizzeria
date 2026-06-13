@@ -19,16 +19,15 @@ export default function Cart() {
 
   // Disminuye la cantidad de una pizza
   const decreaseCount = (id) => {
-  const updatedCart = cart
-    .map((pizza) =>
+  const updatedCart = cart.map((pizza) =>
       pizza.id === id
         ? { ...pizza, count: pizza.count - 1 }
         : pizza
-    )
-    .filter((pizza) => pizza.count > 0)
+    ).filter((pizza) => pizza.count > 0)
 
   setCart(updatedCart)
 }
+
   // Calcula el total del carrito
   const total = cart.reduce(
     (acc, pizza) => acc + pizza.price * pizza.count,
