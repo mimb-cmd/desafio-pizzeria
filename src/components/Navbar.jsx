@@ -1,17 +1,49 @@
-import React from "react";
+import { Link } from "react-router-dom";
 
 export default function Navbar() {
   const total = 25000;
-  const token = false;
+
+  // =======================================================
+  // Lógica de autenticación para futuros hitos.
+  // Se deja comentada para no perderla.
+  // =======================================================
+
+  // const token = false;
+
+  /*
+  {token ? (
+    <>
+      <Link to="/profile" style={buttonStyle}>
+        🔓 Profile
+      </Link>
+
+      <Link to="/" style={buttonStyle}>
+        🔒 Logout
+      </Link>
+    </>
+  ) : (
+    <>
+      <Link to="/login" style={buttonStyle}>
+        🔐 Login
+      </Link>
+
+      <Link to="/register" style={buttonStyle}>
+        🔐 Register
+      </Link>
+    </>
+  )}
+  */
 
   const buttonStyle = {
-    backgroundColor: 'black',
-    color: 'white',
-    border: '1px solid white',
-    marginRight: '5px',
-    padding: '5px 10px',
-    borderRadius: '5px'
-  }
+    backgroundColor: "black",
+    color: "white",
+    border: "1px solid white",
+    marginRight: "5px",
+    padding: "5px 10px",
+    borderRadius: "5px",
+    textDecoration: "none",
+    display: "inline-block",
+  };
 
   return (
     <div
@@ -20,43 +52,134 @@ export default function Navbar() {
         padding: "8px 15px",
         display: "flex",
         justifyContent: "space-between",
-        alignItems: 'center'
+        alignItems: "center",
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'center' }}>
+      <div style={{ display: "flex", alignItems: "center" }}>
         <h3
           style={{
-            color: 'white',
-            marginRight: '10px',
-            marginTop: '0px',
-            marginBottom: '0px',
-            fontSize: '18px'
+            color: "white",
+            marginRight: "10px",
+            marginTop: "0px",
+            marginBottom: "0px",
+            fontSize: "18px",
           }}
         >
           🍕 Pizzería Mamma Mía!
         </h3>
 
-        <button style={buttonStyle}>🍕 Home</button>
+        <Link to="/" style={buttonStyle}>
+          🍕 Home
+        </Link>
+
+        <Link to="/login" style={buttonStyle}>
+          🔐 Login
+        </Link>
+
+        <Link to="/register" style={buttonStyle}>
+          🔐 Register
+        </Link>
+
+        <Link to="/profile" style={buttonStyle}>
+          🔓 Profile
+        </Link>
+        
+        {/* 
+        OBSERVACIÓN:
+        Logout aún no tiene funcionalidad real porque la autenticación
+        será implementada en un hito posterior. Por ahora redirige al
+        Home para permitir la navegación sin generar errores.
+        */}
+        <Link to="/" style={buttonStyle}>
+          🔒 Logout
+        </Link>
+      </div>
+
+      <div>
+        <Link to="/cart" style={buttonStyle}>
+          🛒 Total: ${total.toLocaleString("es-CL")}
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+
+//SE DEJA COMENTADO PARA USO FUTURO
+
+/*import { Link } from "react-router-dom";
+
+export default function Navbar() {
+  const total = 25000;
+  const token = false;
+
+  const buttonStyle = {
+    backgroundColor: "black",
+    color: "white",
+    border: "1px solid white",
+    marginRight: "5px",
+    padding: "5px 10px",
+    borderRadius: "5px",
+    textDecoration: "none",
+    display: "inline-block",
+  };
+
+  return (
+    <div
+      style={{
+        backgroundColor: "black",
+        padding: "8px 15px",
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+      }}
+    >
+      <div style={{ display: "flex", alignItems: "center" }}>
+        <h3
+          style={{
+            color: "white",
+            marginRight: "10px",
+            marginTop: "0px",
+            marginBottom: "0px",
+            fontSize: "18px",
+          }}
+        >
+          🍕 Pizzería Mamma Mía!
+        </h3>
+
+        <Link to="/" style={buttonStyle}>
+          🍕 Home
+        </Link>
 
         {token ? (
           <>
-            <button style={buttonStyle}>🔓 Profile</button>
-            <button style={buttonStyle}>🔒 Logout</button>
+            <Link to="/profile" style={buttonStyle}>
+              🔓 Profile
+            </Link>
+
+            <Link to="/" style={buttonStyle}>
+              🔒 Logout
+            </Link>
           </>
         ) : (
           <>
-            <button style={buttonStyle}>🔐 Login</button>
-            <button style={buttonStyle}>🔐 Register</button>
+            <Link to="/login" style={buttonStyle}>
+              🔐 Login
+            </Link>
+
+            <Link to="/register" style={buttonStyle}>
+              🔐 Register
+            </Link>
           </>
         )}
       </div>
 
       <div>
-        <button style={buttonStyle}>
-          🛒 Total: ${total.toLocaleString('es-CL')}
-        </button>
+        <Link to="/cart" style={buttonStyle}>
+          🛒 Total: ${total.toLocaleString("es-CL")}
+        </Link>
       </div>
-      
     </div>
   );
-}
+} */
+

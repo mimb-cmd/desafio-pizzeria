@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import Header from "./Header";
-import CardPizza from "./CardPizza";
+import Header from "../components/Header";
+import CardPizza from "../components/CardPizza";
+//import CardPizza from "./CardPizza";
 import napolitanaImg from "../assets/napolitana.PNG";
 import espanolaImg from "../assets/espanola.PNG";
 import salameImg from "../assets/salame.PNG";
@@ -24,6 +25,7 @@ const Home = () => {
   const [pizzas, setPizzas] = useState([]);
 
   useEffect(() => {
+    // Función para obtener las pizzas desde el backend
     const getPizzas = async () => {
       try {
         const response = await fetch("http://localhost:5000/api/pizzas");
@@ -38,35 +40,6 @@ const Home = () => {
     getPizzas();
   }, []);
 
-  {/*return (
-    <>
-      <Header />
-
-      <div
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          justifyContent: "center",
-          gap: "20px",
-          marginTop: "20px",
-        }}
-      >
-          {pizzas.map((pizza) => (
-            <div key={pizza.id}>
-              
-              <CardPizza
-                img={pizzaImages[pizza.name]}
-                name={pizza.name}
-                ingredients={pizza.ingredients}
-                price={pizza.price}
-              />
-            </div>
-          ))}
-
-      </div>
-
-    </>
-  );*/}
 
   return (
   <>
