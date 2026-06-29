@@ -60,7 +60,8 @@ export default function CardPizza(props) {
           }}
         >
           <button>👀 Ver más</button>
-
+          
+          {/*
           <button
             style={{
               backgroundColor: 'black',
@@ -69,6 +70,18 @@ export default function CardPizza(props) {
           >
             🛒 Añadir
           </button>
+          */}
+
+          <button
+            onClick={props.onAdd}
+            style={{
+              backgroundColor: 'black',
+              color: 'white'
+            }}
+          >
+            🛒 Añadir
+          </button>
+
         </div>
       </div>
     </div>

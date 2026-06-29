@@ -1,7 +1,15 @@
 import { Link } from "react-router-dom";
+import { useContext } from "react";
+import CartContext from "../context/CartContext";
 
 export default function Navbar() {
-  const total = 25000;
+  //const total = 25000; -------------------------------------------------------------------------------------HOY !!!
+
+  const { cart } = useContext(CartContext);
+
+  const total = cart.reduce((acumulador, pizza) => {
+    return acumulador + pizza.price * pizza.count;
+  }, 0);
 
   // =======================================================
   // Lógica de autenticación para futuros hitos.
@@ -34,6 +42,7 @@ export default function Navbar() {
   )}
   */
 
+  
   const buttonStyle = {
     backgroundColor: "black",
     color: "white",
@@ -89,7 +98,7 @@ export default function Navbar() {
         Logout aún no tiene funcionalidad real porque la autenticación
         será implementada en un hito posterior. Por ahora redirige al
         Home para permitir la navegación sin generar errores.
-        */}
+        */} 
         <Link to="/" style={buttonStyle}>
           🔒 Logout
         </Link>
@@ -105,6 +114,9 @@ export default function Navbar() {
 }
 
 
+
+
+//--------------------------------------------------------------------------------------------------------------------------------------------------------------
 //SE DEJA COMENTADO PARA USO FUTURO
 
 /*import { Link } from "react-router-dom";

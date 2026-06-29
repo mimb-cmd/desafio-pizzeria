@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useContext } from "react";
 import Header from "../components/Header";
 import CardPizza from "../components/CardPizza";
 //import CardPizza from "./CardPizza";
@@ -9,6 +9,7 @@ import cuatroEstacionesImg from "../assets/cuatro-estaciones.PNG";
 import baconImg from "../assets/bacon.PNG";
 import polloPicanteImg from "../assets/pollo-picante.PNG";
 import pepperoniImg from "../assets/pepperoni.PNG";
+import CartContext from "../context/CartContext";//<<<-----------------------------------NUEVO--------------------------------------
 
 const pizzaImages = {
   napolitana: napolitanaImg,
@@ -23,6 +24,8 @@ const pizzaImages = {
 const Home = () => {
   // Estado para guardar las pizzas obtenidas desde la API
   const [pizzas, setPizzas] = useState([]);
+
+  const { cart, setCart } = useContext(CartContext);//<<<<<-----------------------------------NUEVO--------------------------------------
 
   useEffect(() => {
     // Función para obtener las pizzas desde el backend
@@ -39,7 +42,32 @@ const Home = () => {
 
     getPizzas();
   }, []);
+//-----------------------------------NUEVO--------------------------------------
+ // Agrega una pizza al carrito usando Context
+  const addToCart = (pizza) => {
+    const pizzaExistente = cart.find((item) => item.id === pizza.id);
 
+    if (pizzaExistente) {
+      const nuevoCarrito = cart.map((item) =>
+        item.id === pizza.id
+          ? { ...item, count: item.count + 1 }
+          : item
+      );
+
+      setCart(nuevoCarrito);
+    } else {
+      setCart([
+        ...cart,
+        {
+          ...pizza,
+          img: pizzaImages[pizza.name],//-----------------------------------NUEVO
+          count: 1,
+        },
+      ]);
+    }
+  };
+
+//----------------------------------------------------------------------------------
 
   return (
   <>
@@ -61,6 +89,7 @@ const Home = () => {
             name={pizza.name}
             ingredients={pizza.ingredients}
             price={pizza.price}
+            onAdd={() => addToCart(pizza)}
           />
         </div>
       ))}

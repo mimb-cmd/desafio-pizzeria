@@ -9,10 +9,18 @@ import Pizza from './pages/Pizza';
 import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
 import { Routes, Route } from "react-router-dom";
+import CartContext from "./context/CartContext";
+import { useState } from "react";
 
 function App() {
 
+  // Estado global del carrito
+  const [cart, setCart] = useState([]);
+
  return (
+
+  <CartContext.Provider value={{ cart, setCart }}>
+
   <div
     style={{
       minHeight: "100vh",
@@ -37,6 +45,9 @@ function App() {
 
     <Footer />
   </div>
+
+  </CartContext.Provider>
+  
 );
 }
 
