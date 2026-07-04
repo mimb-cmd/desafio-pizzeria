@@ -1,6 +1,10 @@
 import React from 'react'
+import { useNavigate } from "react-router-dom";
 
 export default function CardPizza(props) {
+
+  const navigate = useNavigate();
+
   return (
     <div
       style={{
@@ -59,7 +63,13 @@ export default function CardPizza(props) {
             marginTop: '10px'
           }}
         >
-          <button>👀 Ver más</button>
+
+          <button onClick={() => navigate(`/pizza/${props.id}`)}>
+            👀 Ver más
+          </button>
+
+
+         {/* <button>👀 Ver más</button>*/}
           
           {/*
           <button

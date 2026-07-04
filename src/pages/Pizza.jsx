@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 
 import napolitanaImg from "../assets/napolitana.PNG";
 import espanolaImg from "../assets/espanola.PNG";
@@ -19,13 +20,17 @@ const pizzaImages = {
 };
 
 const Pizza = () => {
+  // Obtiene el id de la pizza desde la URL
+  const { id } = useParams();
+
+  // Estado para almacenar la pizza obtenida desde la API
   const [pizza, setPizza] = useState(null);
 
   useEffect(() => {
     const getPizza = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/pizzas/p001"
+          `http://localhost:5000/api/pizzas/${id}`
         );
 
         const data = await response.json();
@@ -37,91 +42,53 @@ const Pizza = () => {
     };
 
     getPizza();
-  }, []);
+  }, [id]);
 
   if (!pizza) {
     return <p>Cargando...</p>;
   }
 
-  {/*return (
-    <div className="container mt-4">
-      <div className="card">
-
+  return (
+    <div
+      style={{
+        maxWidth: "900px",
+        margin: "30px auto",
+        padding: "20px",
+      }}
+    >
+      <div>
         <img
           src={pizzaImages[pizza.name]}
           alt={pizza.name}
-          className="card-img-top"
+          style={{
+            width: "100%",
+            maxWidth: "500px",
+          }}
         />
 
-        <div className="card-body">
-          <h2>{pizza.name}</h2>
+        <h2>{pizza.name}</h2>
 
-          <p>{pizza.desc}</p>
+        <p>{pizza.desc}</p>
 
-          <h5>Ingredientes:</h5>
+        <h5>Ingredientes:</h5>
 
-          <ul>
-            {pizza.ingredients.map((ingredient, index) => (
-              <li key={index}>{ingredient}</li>
-            ))}
-          </ul>
+        <ul>
+          {pizza.ingredients.map((ingredient, index) => (
+            <li key={index}>{ingredient}</li>
+          ))}
+        </ul>
 
-          <h4>Precio: ${pizza.price.toLocaleString("es-CL")}</h4>
+        <h4>
+          Precio: ${pizza.price.toLocaleString("es-CL")}
+        </h4>
 
-          <button className="btn btn-dark">
-            Añadir al carrito
-          </button>
-
-        </div>
+        <button>
+          Añadir al carrito
+        </button>
       </div>
     </div>
-  );*/}
-
-  return (
-  <div
-    style={{
-      maxWidth: "900px",
-      margin: "30px auto",
-      padding: "20px",
-    }}
-  >
-    <div>
-      <img
-        src={pizzaImages[pizza.name]}
-        alt={pizza.name}
-        style={{
-          width: "100%",
-          maxWidth: "500px",
-        }}
-      />
-
-      <h2>{pizza.name}</h2>
-
-      <p>{pizza.desc}</p>
-
-      <h5>Ingredientes:</h5>
-
-      <ul>
-        {pizza.ingredients.map((ingredient, index) => (
-          <li key={index}>{ingredient}</li>
-        ))}
-      </ul>
-
-      <h4>
-        Precio: ${pizza.price.toLocaleString("es-CL")}
-      </h4>
-
-      <button>
-        Añadir al carrito
-      </button>
-    </div>
-  </div>
-);
-
-
-
-
-
+  );
 };
 
 export default Pizza;
+

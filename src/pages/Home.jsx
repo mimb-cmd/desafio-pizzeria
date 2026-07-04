@@ -84,6 +84,17 @@ const Home = () => {
     >
       {pizzas.map((pizza) => (
         <div key={pizza.id}>
+
+          <CardPizza
+            id={pizza.id}
+            img={pizzaImages[pizza.name]}
+            name={pizza.name}
+            ingredients={pizza.ingredients}
+            price={pizza.price}
+            onAdd={() => addToCart(pizza)}
+          />
+
+          {/*
           <CardPizza
             img={pizzaImages[pizza.name]}
             name={pizza.name}
@@ -91,6 +102,8 @@ const Home = () => {
             price={pizza.price}
             onAdd={() => addToCart(pizza)}
           />
+          */}
+
         </div>
       ))}
     </div>
